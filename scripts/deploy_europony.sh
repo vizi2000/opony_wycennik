@@ -16,6 +16,9 @@ ssh "$REMOTE_USER_HOST" "mkdir -p $REMOTE_DIR/wp-content/themes && mkdir -p $REM
 rsync -az --delete --no-times \
   "$LOCAL_DIR/docker-compose.yml" \
   "$LOCAL_DIR/docker-compose.prod.yml" \
+  "$LOCAL_DIR/docker-compose.ssl.yml" \
+  "$LOCAL_DIR/nginx.conf" \
+  "$LOCAL_DIR/setup_ssl.sh" \
   "$LOCAL_DIR/.env" \
   "$LOCAL_DIR/uploads.ini" \
   "$REMOTE_USER_HOST:$REMOTE_DIR/"
@@ -23,11 +26,21 @@ rsync -az --delete --no-times \
 # Sync theme and any wp-content assets you add locally
 rsync -az --delete --no-times "$LOCAL_DIR/wp-content/" "$REMOTE_USER_HOST:$REMOTE_DIR/wp-content/"
 
-echo "Bringing up containers on remote..."
-ssh "$REMOTE_USER_HOST" "cd $REMOTE_DIR && docker compose pull && docker compose up -d"
+# Sync scraper and setup
+echo "Syncing Allegro scraper..."
+rsync -az --delete --no-times "$LOCAL_DIR/scraper/" "$REMOTE_USER_HOST:$REMOTE_DIR/scraper/"
 
-echo "If running for production domain, using port 80 as per docker-compose.prod.yml"
-ssh "$REMOTE_USER_HOST" "cd $REMOTE_DIR && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d"
+echo "Setting up scraper dependencies on remote server..."
+ssh "$REMOTE_USER_HOST" "cd $REMOTE_DIR/scraper && chmod +x setup.sh && ./setup.sh"
 
-echo "Deployed. Configure DNS so europony.borg.tools points to the server."
+echo "Setting up SSL on remote server..."
+ssh "$REMOTE_USER_HOST" "cd $REMOTE_DIR && chmod +x setup_ssl.sh && ./setup_ssl.sh"
+
+echo "✅ Deployment complete!"
+echo "🔒 Website: https://europony.borg.tools"
+echo "🛒 Products: https://europony.borg.tools/produkty"
+echo "⚙️  Admin: https://europony.borg.tools/wp-admin"
+echo ""
+echo "To sync products from Allegro:"
+echo "  ssh $REMOTE_USER_HOST 'cd $REMOTE_DIR/scraper && python3 allegro_scraper.py'"
 

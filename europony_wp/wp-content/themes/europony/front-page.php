@@ -24,6 +24,7 @@ get_header();
     <h1 class="headline">Europony – nowoczesny sklep opon z własnym stockiem i dropshippingiem</h1>
     <p class="subhead">Szybkie wdrożenie, integracje, pełna gotowość SEO i wizualny poziom premium.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn" href="<?php echo esc_url(home_url('/produkty')); ?>">🛒 Produkty (5% taniej!)</a>
       <a class="btn" href="#features">Poznaj możliwości</a>
       <a class="btn" style="background:linear-gradient(135deg,#a78bfa,#60a5fa)" href="mailto:hello@europony.borg.tools">Kontakt</a>
     </div>

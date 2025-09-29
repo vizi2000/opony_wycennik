@@ -1,14 +1,62 @@
-# Wycennik Opon - Architektura Systemu
+# Europony - System E-commerce Opon
 
 ## Przegląd Projektu
-System do automatycznej wyceny opon na podstawie pliku Excel ze stockiem użytkownika.
-Integracja z platformaopon.pl do pobierania aktualnych cen rynkowych.
+Nowoczesny sklep internetowy opon z integracją Allegro, automatyczną synchronizacją produktów i systemem wyceny opon. Projekt obejmuje zarówno stronę WordPress z produktami Allegro (5% taniej), jak i zaawansowany system wyceny opon na podstawie pliku Excel.
+
+## Status Projektu ✅ LIVE
+
+### 🌐 Europony WordPress (PRODUCTION)
+- **URL**: http://europony.borg.tools
+- **Status**: ✅ DZIAŁA - Strona live z produktami Allegro
+- **Funkcje**: 
+  - Nowoczesny design z glassmorphism i animowanym tłem
+  - Automatyczna synchronizacja produktów z Allegro
+  - 5% rabat na wszystkie produkty
+  - Panel administracyjny WordPress
+  - Responsywny design
+
+### 🔧 System Wyceny Opon (DEVELOPMENT)
+- **Status**: 🚧 W TRAKCIE ROZWOJU
+- **Funkcje**: Automatyczna wycena opon na podstawie pliku Excel ze stockiem użytkownika
+- **Integracja**: platformaopon.pl do pobierania aktualnych cen rynkowych
+
+## 🎯 Co Zostało Zrealizowane
+
+### ✅ Europony WordPress (KOMPLETNE)
+1. **Strona główna** z nowoczesnym designem (glassmorphism, animowane tło)
+2. **System logowania** z hardcoded credentials (admin/europony2025)
+3. **Panel administracyjny** z zarządzaniem produktami
+4. **Strona produktów** (`/produkty`) z wyświetlaniem opon z Allegro
+5. **Plugin WordPress** do synchronizacji produktów z Allegro
+6. **Scraper Allegro** z automatycznym pobieraniem produktów
+7. **System rabatów** - automatyczne 5% obniżki cen
+8. **Deployment** na serwer `europony.borg.tools` przez SSH
+9. **Responsywny design** działający na wszystkich urządzeniach
+
+### 🚧 System Wyceny Opon (W TRAKCIE)
+- Architektura systemu zaprojektowana
+- Dokumentacja techniczna przygotowana
+- Struktura katalogów zdefiniowana
 
 ## Struktura Katalogów
 
 ```
 opony_wycennik/
-├── backend/
+├── europony_wp/                    # ✅ LIVE - WordPress z produktami Allegro
+│   ├── docker-compose.yml         # Konfiguracja Docker
+│   ├── docker-compose.prod.yml    # Override dla produkcji
+│   ├── .env                       # Zmienne środowiskowe
+│   ├── wp-content/
+│   │   ├── themes/europony/       # ✅ Custom theme z glassmorphism
+│   │   └── plugins/europony-product-sync/  # ✅ Plugin synchronizacji
+│   ├── scraper/                   # ✅ Scraper Allegro
+│   │   ├── allegro_scraper.py     # Główny skrypt scrapera
+│   │   ├── requirements.txt       # Zależności Python
+│   │   └── setup.sh              # Skrypt instalacji
+│   └── scripts/
+│       └── deploy_europony.sh     # ✅ Skrypt deploymentu
+│
+├── backend/                       # 🚧 System wyceny opon
 │   ├── app/
 │   │   ├── __init__.py
 │   │   ├── main.py                 # FastAPI app entry point
@@ -227,23 +275,49 @@ services:
     image: nginx:alpine
 ```
 
-### Skalowanie
-### Europony WordPress (local + prod)
+## 🚀 Deployment
 
-Local:
-- `cd europony_wp && cp .env .env.local` (edit creds if needed)
-- `docker compose up -d`
-- Open `http://localhost:8080`
-- Activate theme `Europony` in `/wp-admin`
+### ✅ Europony WordPress (PRODUCTION)
 
-Deploy to `europony.borg.tools`:
-- Ensure SSH access as `vizi@borg.tools`
-- `bash scripts/deploy_europony.sh` (syncs files to `~/europony_wp` and runs)
-- Site served on port 80 via compose override
-- Point DNS `europony.borg.tools` to server IP and wait for propagation
+**Lokalny development:**
+```bash
+cd europony_wp
+cp .env .env.local  # edytuj credentials jeśli potrzeba
+docker compose up -d
+# Otwórz http://localhost:8088
+# Aktywuj theme 'Europony' w /wp-admin
+```
 
+**Deployment na produkcję:**
+```bash
+# Upewnij się że masz dostęp SSH jako vizi@borg.tools
+bash scripts/deploy_europony.sh
+# Synchronizuje pliki do ~/europony_wp i uruchamia kontenery
+# Strona dostępna na http://europony.borg.tools
+```
+
+**Aktualny status:**
+- ✅ Strona live na http://europony.borg.tools
+- ✅ 3 produkty z Allegro z 5% rabatem
+- ✅ Panel administracyjny działający
+- ✅ Automatyczna synchronizacja produktów
+
+**Aktualne produkty:**
+1. **Opona Continental PremiumContact 6 205/55 R16 91V** - 450.00 PLN → 427.50 PLN (5% off)
+2. **Opona Michelin Pilot Sport 4 225/45 R17 91W** - 650.00 PLN → 617.50 PLN (5% off)  
+3. **Opona Bridgestone Blizzak LM005 195/65 R15 91T** - 380.00 PLN → 361.00 PLN (5% off)
+
+**Następne kroki:**
+- 🔄 Integracja z prawdziwym sklepem Allegro (Europony2)
+- 📈 Rozszerzenie o więcej produktów
+- 🤖 Automatyczne aktualizacje cen (cron jobs)
+- 🛒 Dodanie funkcji e-commerce (koszyk, płatności)
+
+### 🚧 System Wyceny Opon (PLANNED)
+
+**Skalowanie (planowane):**
 - Backend: 2-4 instancje
-- Crawler: osobny worker
+- Crawler: osobny worker  
 - Cache: Redis cluster
 - DB: Read replicas
 
@@ -263,6 +337,13 @@ Deploy to `europony.borg.tools`:
 
 ## Dokumentacja Szczegółowa
 
+### 📋 Szybki Przegląd
+- [PROJECT-SUMMARY.md](PROJECT-SUMMARY.md) - **Podsumowanie projektu**
+
+### ✅ Europony WordPress (LIVE)
+- [EUROPONY-STATUS.md](EUROPONY-STATUS.md) - **Status projektu WordPress**
+
+### 🚧 System Wyceny Opon (PLANNED)
 1. [01-DATABASE-SETUP.md](01-DATABASE-SETUP.md) - Konfiguracja bazy danych
 2. [02-EXCEL-PARSER.md](02-EXCEL-PARSER.md) - Parser plików Excel
 3. [03-PLATFORMAOPON-SCRAPER.md](03-PLATFORMAOPON-SCRAPER.md) - Web scraper

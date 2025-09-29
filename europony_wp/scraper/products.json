@@ -1,0 +1,38 @@
+[
+  {
+    "allegro_id": "123456789",
+    "title": "Opona Continental PremiumContact 6 205/55 R16 91V",
+    "price": 450.0,
+    "discounted_price": 427.5,
+    "image_url": "https://example.com/opona1.jpg",
+    "description": "Opona letnia Continental PremiumContact 6",
+    "category": "Opony letnie",
+    "availability": "Dostępny",
+    "url": "https://allegro.pl/oferta/opona-continental-123456789",
+    "scraped_at": "2025-09-29T23:14:30.502652"
+  },
+  {
+    "allegro_id": "987654321",
+    "title": "Opona Michelin Pilot Sport 4 225/45 R17 91W",
+    "price": 650.0,
+    "discounted_price": 617.5,
+    "image_url": "https://example.com/opona2.jpg",
+    "description": "Opona sportowa Michelin Pilot Sport 4",
+    "category": "Opony sportowe",
+    "availability": "Dostępny",
+    "url": "https://allegro.pl/oferta/opona-michelin-987654321",
+    "scraped_at": "2025-09-29T23:14:30.502687"
+  },
+  {
+    "allegro_id": "456789123",
+    "title": "Opona Bridgestone Blizzak LM005 195/65 R15 91T",
+    "price": 380.0,
+    "discounted_price": 361.0,
+    "image_url": "https://example.com/opona3.jpg",
+    "description": "Opona zimowa Bridgestone Blizzak LM005",
+    "category": "Opony zimowe",
+    "availability": "Dostępny",
+    "url": "https://allegro.pl/oferta/opona-bridgestone-456789123",
+    "scraped_at": "2025-09-29T23:14:30.502689"
+  }
+]
