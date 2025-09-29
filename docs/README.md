@@ -228,6 +228,20 @@ services:
 ```
 
 ### Skalowanie
+### Europony WordPress (local + prod)
+
+Local:
+- `cd europony_wp && cp .env .env.local` (edit creds if needed)
+- `docker compose up -d`
+- Open `http://localhost:8080`
+- Activate theme `Europony` in `/wp-admin`
+
+Deploy to `europony.borg.tools`:
+- Ensure SSH access as `vizi@borg.tools`
+- `bash scripts/deploy_europony.sh` (syncs files to `~/europony_wp` and runs)
+- Site served on port 80 via compose override
+- Point DNS `europony.borg.tools` to server IP and wait for propagation
+
 - Backend: 2-4 instancje
 - Crawler: osobny worker
 - Cache: Redis cluster
